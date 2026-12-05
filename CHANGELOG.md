@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.12
+
+- Auto Weather no longer redraws the weather over and over. When the table switched from Weather to the next design, its first status report could still carry the old 100% progress. If the table was paused right then (for example by a hold-after-weather automation), that looked like the new design had finished, so the table cleaned and drew the weather again and the playlist never got to play. A finish now only counts after progress has been seen below 95% on the current design.
+
 ## 1.4.11
 
 - Weather and Auto Weather again upload, then start Clean, then play, the same order that worked in 1.4.6 while a playlist was running. The integration no longer waits for the table to go idle, and it no longer sends play/pause before an upload. That command is a toggle and could resume the playlist instead of starting Clean.

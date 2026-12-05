@@ -662,6 +662,10 @@ class DesignFinish:
         self.drawing = False
         self.peaked = False
         self.reported = False
+        # The first report after a pattern change can still carry the old
+        # pattern's 100%. Until progress is seen below 95% for this pattern,
+        # nothing counts as a finish.
+        self.stale = False
 
     def observe(
         self,
@@ -680,8 +684,10 @@ class DesignFinish:
             # The new design has not finished. A stale 100% is not a finish yet.
             self.peaked = False
             self.reported = False
+            self.stale = progress >= 0.95
         elif (
-            self.drawing
+            not self.stale
+            and self.drawing
             and not drawing
             and self.pattern_id > 0
             and not self.reported
@@ -689,9 +695,11 @@ class DesignFinish:
         ):
             finished = self.pattern_id
             self.reported = True
+        if pattern_id > 0 and progress < 0.95:
+            self.stale = False
         if not changed and pattern_id > 0 and progress < 0.95:
             self.peaked = False
-        elif not changed and pattern_id > 0 and progress >= 0.99:
+        elif not changed and pattern_id > 0 and progress >= 0.99 and not self.stale:
             self.peaked = True
         if pattern_id > 0:
             self.pattern_id = pattern_id

@@ -426,6 +426,17 @@ def test_a_finished_design_is_progress_then_a_new_pattern_or_drawing_stopping() 
     assert jumped.observe(session_on=True, drawing=True, progress=0.4, pattern_id=4) is None
     assert jumped.observe(session_on=True, drawing=False, progress=1.0, pattern_id=4) == 4
 
+    # A pause right after the table switches design still reports the old 100%.
+    # That is not the new design finishing (it looped Auto Weather forever).
+    stale = DesignFinish()
+    assert stale.observe(session_on=True, drawing=True, progress=0.5, pattern_id=50009) is None
+    assert stale.observe(session_on=True, drawing=True, progress=1.0, pattern_id=50009) is None
+    assert stale.observe(session_on=True, drawing=True, progress=1.0, pattern_id=40) == 50009
+    assert stale.observe(session_on=True, drawing=False, progress=1.0, pattern_id=40) is None
+    assert stale.observe(session_on=True, drawing=True, progress=0.02, pattern_id=40) is None
+    assert stale.observe(session_on=True, drawing=True, progress=0.999, pattern_id=40) is None
+    assert stale.observe(session_on=True, drawing=True, progress=0.1, pattern_id=41) == 40
+
     powered = DesignFinish()
     assert powered.observe(session_on=True, drawing=True, progress=1.0, pattern_id=4) is None
     assert powered.observe(session_on=False, drawing=False, progress=1.0, pattern_id=4) is None
