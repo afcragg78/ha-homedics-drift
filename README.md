@@ -358,7 +358,9 @@ data:
 
 ## Gallery
 
-The built-in designs are in Mandalas, Florals, Geometric, Spirals, Waves, Cosmic, and Sisyphus Classics. The first six groups are generated in code. Sisyphus Classics are Bruce Shapiro's MIT-licensed tracks, converted to the table's point limit. The older sparse drawings from the first gallery (Lotus Mandala, Temple Rose, Moonflower, Nebula Spiral, and the rest of that set) are no longer offered, and their leftover picture entities are removed on startup. Each shipped path is one continuous line. The pictures are tan sand with dark grooves.
+The built-in designs are in Mandalas, Florals, Geometric, Spirals, Waves, Cosmic, Mazes & Fills, Tessellations, Showcase, and Sisyphus Classics. The generated groups are drawn in code, including the mazes, geometric tilings, and showcase figures. Sisyphus Classics are Bruce Shapiro's MIT-licensed tracks, converted to the table's point limit. The older sparse drawings from the first gallery (Lotus Mandala, Temple Rose, Moonflower, Nebula Spiral, and the rest of that set) are no longer offered, and their leftover picture entities are removed on startup. Each shipped path is one continuous line. The pictures are tan sand with dark grooves.
+
+Mazes & Fills holds Cretan Labyrinth, Ring Maze, Random Maze, Tight Maze, Drift Maze, Hilbert Fill, Fine Hilbert, and Peano Fill. Tessellations holds Tumbling Blocks, Honeycomb Weave, Woven Lattice, Optical Diamond Twist, Penrose Star Tiling, Interlocking Scales, Triangular Kaleidoscope, and Cairo Pentagons. Showcase holds Flower of Life, Layered Mandala, Spiral Galaxy, Chladni Field, Hypnotic Tunnel, Astrolabe, Nautilus Spiral, Lotus Bloom, Cosmic Compass Rose, Peacock Fan, Seed of Life, and Sri Yantra.
 
 **Random design** uses the same kinds of paths, with a small seeded change, so a random send stays as dense as the named design.
 

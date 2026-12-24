@@ -11,8 +11,11 @@ import math
 import random
 from dataclasses import dataclass
 
+from .mazes import maze_polar
 from .patterns import MAX_POINTS, PatternRejected, densify
+from .showcase import showcase_polar
 from .sisyphus_tracks import CATALOG, track_polar
+from .tessellations import tessellation_polar
 
 CATEGORY_ORDER: tuple[str, ...] = (
     "Mandalas",
@@ -21,6 +24,9 @@ CATEGORY_ORDER: tuple[str, ...] = (
     "Spirals",
     "Waves",
     "Cosmic",
+    "Mazes & Fills",
+    "Tessellations",
+    "Showcase",
     "Sisyphus Classics",
 )
 _TARGET = 9_000
@@ -299,6 +305,12 @@ def _stack(*parts: list[tuple[float, float]], rim: bool = False) -> list[tuple[f
 def _build(kind: str, rng: random.Random | None = None) -> list[tuple[float, float]]:
     if kind.startswith("sisyphus:"):
         return track_polar(kind.split(":", 1)[1])
+    if kind.startswith("maze:"):
+        return maze_polar(kind.split(":", 1)[1])
+    if kind.startswith("tess:"):
+        return tessellation_polar(kind.split(":", 1)[1])
+    if kind.startswith("show:"):
+        return showcase_polar(kind.split(":", 1)[1])
     phase = 0.0 if rng is None else rng.uniform(0.0, 0.45)
     pinch = 1.15 if rng is None else rng.uniform(0.9, 1.35)
     made = _COMPOSE[kind](phase, pinch)
@@ -659,6 +671,34 @@ GALLERY: tuple[GalleryDesign, ...] = (
     GalleryDesign("Aurora Crown", "aurora", "Cosmic"),
     GalleryDesign("Comet Garden", "comet", "Cosmic"),
     GalleryDesign("Eclipse Rose", "eclipse", "Cosmic"),
+    GalleryDesign("Cretan Labyrinth", "maze:labyrinth", "Mazes & Fills"),
+    GalleryDesign("Ring Maze", "maze:ring-maze", "Mazes & Fills"),
+    GalleryDesign("Random Maze", "maze:random", "Mazes & Fills"),
+    GalleryDesign("Tight Maze", "maze:tight-maze", "Mazes & Fills"),
+    GalleryDesign("Drift Maze", "maze:drift-maze", "Mazes & Fills"),
+    GalleryDesign("Hilbert Fill", "maze:hilbert", "Mazes & Fills"),
+    GalleryDesign("Fine Hilbert", "maze:fine-hilbert", "Mazes & Fills"),
+    GalleryDesign("Peano Fill", "maze:peano", "Mazes & Fills"),
+    GalleryDesign("Tumbling Blocks", "tess:tumbling-blocks", "Tessellations"),
+    GalleryDesign("Honeycomb Weave", "tess:honeycomb", "Tessellations"),
+    GalleryDesign("Woven Lattice", "tess:woven-lattice", "Tessellations"),
+    GalleryDesign("Optical Diamond Twist", "tess:diamond-twist", "Tessellations"),
+    GalleryDesign("Penrose Star Tiling", "tess:penrose-stars", "Tessellations"),
+    GalleryDesign("Interlocking Scales", "tess:interlocking-scales", "Tessellations"),
+    GalleryDesign("Triangular Kaleidoscope", "tess:triangular-kaleidoscope", "Tessellations"),
+    GalleryDesign("Cairo Pentagons", "tess:cairo-pentagon", "Tessellations"),
+    GalleryDesign("Flower of Life", "show:flower-of-life", "Showcase"),
+    GalleryDesign("Layered Mandala", "show:layered-mandala", "Showcase"),
+    GalleryDesign("Spiral Galaxy", "show:spiral-galaxy", "Showcase"),
+    GalleryDesign("Chladni Field", "show:chladni-field", "Showcase"),
+    GalleryDesign("Hypnotic Tunnel", "show:hypnotic-tunnel", "Showcase"),
+    GalleryDesign("Astrolabe", "show:astrolabe", "Showcase"),
+    GalleryDesign("Nautilus Spiral", "show:nautilus-spiral", "Showcase"),
+    GalleryDesign("Lotus Bloom", "show:lotus-bloom", "Showcase"),
+    GalleryDesign("Cosmic Compass Rose", "show:cosmic-compass", "Showcase"),
+    GalleryDesign("Peacock Fan", "show:peacock-fan", "Showcase"),
+    GalleryDesign("Seed of Life", "show:seed-of-life", "Showcase"),
+    GalleryDesign("Sri Yantra", "show:sri-yantra", "Showcase"),
     *(
         GalleryDesign(name, f"sisyphus:{key}", "Sisyphus Classics")
         for name, key in CATALOG

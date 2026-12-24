@@ -43,8 +43,18 @@ def test_gallery_has_many_distinct_named_designs() -> None:
     assert "Drift Away" in names
     assert "Gears" in names
     assert "Yin Yang" in names
+    assert "Cretan Labyrinth" in names
+    assert "Peano Fill" in names
+    assert "Tumbling Blocks" in names
+    assert "Cairo Pentagons" in names
+    assert "Islamic Star Lattice" not in names
+    assert "Flower of Life" in names
+    assert "Sri Yantra" in names
     assert len(GALLERY) == len(names)
     categories = gallery_categories()
+    assert sum(1 for category in categories.values() if category == "Mazes & Fills") == 8
+    assert sum(1 for category in categories.values() if category == "Tessellations") == 8
+    assert sum(1 for category in categories.values() if category == "Showcase") == 12
     assert set(categories.values()) == set(CATEGORY_ORDER)
     assert list(dict.fromkeys(categories[name] for name in names)) == list(CATEGORY_ORDER)
 
