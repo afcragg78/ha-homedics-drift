@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.0
+
+- The gallery has three new groups of built-in designs, so a modified Drift table can show a large library without downloading track files: Mazes & Fills (8), Tessellations (8), and Showcase (12).
+- Mazes & Fills are Cretan Labyrinth, Ring Maze, Random Maze, Tight Maze, Drift Maze, Hilbert Fill, Fine Hilbert, and Peano Fill. Each path was checked with unwrapped theta and the linear theta-rho sand preview.
+- Tessellations are Tumbling Blocks, Honeycomb Weave, Woven Lattice, Optical Diamond Twist, Penrose Star Tiling, Interlocking Scales, Triangular Kaleidoscope, and Cairo Pentagons.
+- Showcase drawings are Flower of Life, Layered Mandala, Spiral Galaxy, Chladni Field, Hypnotic Tunnel, Astrolabe, Nautilus Spiral, Lotus Bloom, Cosmic Compass Rose, Peacock Fan, Seed of Life, and Sri Yantra.
+- Every new design is one continuous polar path, generated in code, and stays inside the existing upload limits. Sisyphus Classics, Photo to Sand, Weather, and the zero-YAML card setup are unchanged.
+
 ## 1.4.12
 
 - Auto Weather no longer redraws the weather over and over. When the table switched from Weather to the next design, its first status report could still carry the old 100% progress. If the table was paused right then (for example by a hold-after-weather automation), that looked like the new design had finished, so the table cleaned and drew the weather again and the playlist never got to play. A finish now only counts after progress has been seen below 95% on the current design.
