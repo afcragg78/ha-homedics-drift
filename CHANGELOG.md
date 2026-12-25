@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- The built-in dashboard card is now the frosted studio layout. Existing cards keep `type: custom:drift-table-card`, and `entity`, `device_id`, `name`, `title`, and `start_expanded` still work.
+- The card has Mini, Medium, and Full sizes. `default_size` (`mini`, `medium`, or `full`) picks the starting size. `force_full` keeps the card at Full size.
+- The card finds the Drift table from the device registry, including homes with more than one table. It does not ship a default entity id or table address.
+
 ## 1.5.0
 
 - The gallery has three new groups of built-in designs, so a modified Drift table can show a large library without downloading track files: Mazes & Fills (8), Tessellations (8), and Showcase (12).

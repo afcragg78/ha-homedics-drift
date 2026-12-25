@@ -13,13 +13,15 @@ Home Assistant custom integration for the Bluetooth HoMedics Drift sand tables. 
 3. On the dashboard, choose **Add card** and pick **Drift Table**. If you have one table, that is the whole setup. The card finds it. If you have more than one, choose the device in the visual editor. No YAML is required.
 4. Turn **Power** on, then play.
 
-![Drift card, light theme](docs/drift-card-light.png)
+![Drift card, Mini](docs/drift-card-mini.png)
 
-![Drift card, dark theme](docs/drift-card-dark.png)
+![Drift card, Medium](docs/drift-card-medium.png)
+
+![Drift card, Full](docs/drift-card-full.png)
 
 ![Gallery](docs/gallery-contact-sheet.png)
 
-The card shows the sand, the pattern name, progress, Power, previous, play or pause, next, Stop After, the light, and speed. Everything else is under **More**: patterns and playlists already on the table, the gallery, drawing, import, light color, Clean Sand, and storage.
+The card opens as a compact **Mini** bar: sand bowl, pattern name, progress, previous, play or pause, next, and Power. **Medium** keeps that compact view and adds Brightness and Speed. Tap the expand button, the sand bowl, or the title to open **Full**, which has Player, Gallery, Weather, Photo, Light Color, Create, Clean Sand, and More. Collapse returns to the compact size you last used. Mini and Medium also have a quick Mini↔Medium toggle.
 
 If a button cannot run, the card says so in a sentence. It does not show a stack trace, and it never calls a service without an entity or a device.
 
@@ -33,7 +35,7 @@ Two features do nothing until you set them up. Photo to Sand works from a pictur
 
 ### The card still looks like an old version
 
-On the Home Assistant companion app: **Settings → Companion app → Debugging → Reset frontend cache**, then reopen the dashboard. In a browser, reload the page. The card is served as `drift-table-card.js?v=5`, so a cached copy is the usual cause.
+On the Home Assistant companion app: **Settings → Companion app → Debugging → Reset frontend cache**, then reopen the dashboard. In a browser, reload the page. The card is served as `drift-table-card.js?v=8`, so a cached copy is the usual cause.
 
 ### The table never shows up
 
@@ -416,56 +418,35 @@ Copy a block for any other name in the gallery. The picture entities are created
 
 ## Dashboard card
 
-The integration serves `drift-table-card.js` itself and registers it with Home Assistant, so you do not install a second HACS frontend repo. Add a card:
+The integration serves `drift-table-card.js` itself and registers it with Home Assistant, so you do not install a second HACS frontend repo. Existing dashboards keep `type: custom:drift-table-card`. Add a card:
 
 ```yaml
 type: custom:drift-table-card
 entity: media_player.YOUR_TABLE
 ```
 
-`device:` works in place of `entity:` if you already have the device id. The card finds the other entities on that device.
+`device:` or `device_id:` works in place of `entity:` if you already have the device id. The card finds the other entities on that device. With one table, `entity` can stay empty. `name:` or `title:` sets the Full-view heading. `start_expanded: true` opens the card at Full size.
 
-It uses the dashboard theme: `ha-card`, `--ha-card-background`, `--primary-text-color`, `--primary-color`, `--ha-card-border-radius`, and the other theme variables. Nothing is frosted unless you ask. `style: frosted` turns on a translucent blur. `style: minimal` drops the card fill and shadow.
-
-Sections are on unless you set them to `false`:
+The card uses a frosted slate-blue studio glass look. Home Assistant theme blur is turned off on the card so the sand bowl stays crisp.
 
 ```yaml
 type: custom:drift-table-card
 entity: media_player.YOUR_TABLE
-style: native
-show_now: true
-show_gallery: true
-show_create: true
-show_light: true
-show_speed: true
-show_clean: true
-show_storage: false
+default_size: mini
+force_full: false
 ```
 
-The card stays short. You always see the sand, the pattern name, the progress ring, Power, previous, play or pause, next, Stop After, the light switch, brightness, and speed. Those controls use Home Assistant's own buttons, switch, and slider when the dashboard has them. Table patterns and playlists, the gallery, create, light color, Clean Sand, and storage are under **More**, and they start closed. The card remembers what you opened in this browser.
+`default_size` is `mini`, `medium`, or `full`. The default is `mini`. `force_full: true` keeps the card at Full size and hides the size buttons. The visual editor offers the same options.
 
-```yaml
-type: custom:drift-table-card
-entity: media_player.YOUR_TABLE
-expanded:
-  - table
-```
+**Mini** is the 108px compact bar. **Medium** adds a larger bowl plus canvas-drawn Brightness and Speed sliders. **Full** has Player, Gallery, Weather, Photo, Light Color, Create, Clean Sand, and More. Mini and Medium expand to Full from the expand button, the sand bowl, or the title. Full's collapse button returns to the compact size last used, or to `default_size`.
 
-`expanded` lists sections that start open: `more`, `table`, `gallery`, `create`, `color`, `clean`, `storage`. `collapsed` forces one shut. A saved choice in the browser wins over both.
+Play does nothing while Power is off. **Light Color** is a few swatches. Color Fade and Color Jump from the HoMedics app are not on this card: the published protocol names the light-mode bytes `shifting`, `shiftTime`, and `breathing`, and those names have not been matched to the two app modes.
 
-![Drift card on a phone](docs/drift-card-phone.png)
+When this Home Assistant machine has the pattern's path (a gallery design, an upload, or an AI drawing), the card draws the finished grooves up to that progress, leaves the rest faint, and moves a ball along the line. The ball eases between progress updates in the browser. The card does not poll the table. A stock numbered pattern that was never uploaded here has no path, so the bowl falls back to the preview picture or plain sand.
 
-**Table** plays a pattern, playlist, or favorite that is already stored on the table. Play does nothing while Power is off. **Light Color** is a few swatches plus **More Colors**, which opens Home Assistant's light dialog. Color Fade and Color Jump from the HoMedics app are not on this card: the published protocol names the light-mode bytes `shifting`, `shiftTime`, and `breathing`, and those names have not been matched to the two app modes.
-
-Now Playing shows the sand in a circle, the lamp colour as a glow, and a progress ring from the progress the table already reports. When this Home Assistant machine has the pattern's path (a gallery design, an upload, or an AI drawing), the card draws the finished grooves up to that progress, leaves the rest faint, and moves a ball along the line. The ball eases between progress updates in the browser. The card does not poll the table. A stock pattern that was never uploaded here has no path, so you only get the ring.
-
-**My Patterns** lists drawings stored from this Home Assistant machine: imports, folder uploads, and AI drawings. Tap one, then **Draw**. That plays it only while Power is on. **Import** takes a `.thr` or `.gcode` link, including a raw GitHub file or a GitHub folder of those files.
+**Gallery** and **My Patterns** draw a design on a single tap while Power is on. If **Clean before pattern** is on, the wipe runs first. **Create** can draw with AI or import a `.thr` or `.gcode` link. Play, pause, next, and previous stay disabled while Power is off. Clean Sand does too. **Stop After** on the card is the same switch: the finished design stays put, with power and the light unchanged.
 
 ![My Patterns tab](docs/my-patterns-tab.png)
-
-Draw on a gallery picture uploads that design and plays it only while Power is on. If **Clean before pattern** is on, the wipe runs first. **Draw With AI** uses the same rule as the Draw with AI button, including **Clean before AI drawings**. Play, pause, next, and previous stay disabled while Power is off. Clean Sand does too. **Stop After** on the card is the same switch: the finished design stays put, with power and the light unchanged.
-
-![Drift table card](docs/drift-table-card.png)
 
 ### Patterns from other people
 
