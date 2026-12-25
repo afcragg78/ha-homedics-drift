@@ -28,6 +28,11 @@ const entities = {
   [`switch.${stem}_clean_before_pattern`]: entry({ translation_key: "clean_before" }),
   [`image.${stem}_now_playing_preview`]: entry({ translation_key: "preview" }),
   [`image.${stem}_gallery_preview`]: entry({ translation_key: "gallery_preview" }),
+  [`image.${stem}_photo_preview`]: entry({ translation_key: "photo_preview" }),
+  [`button.${stem}_draw_weather`]: entry({ translation_key: "draw_weather" }),
+  [`switch.${stem}_auto_weather`]: entry({ translation_key: "auto_weather" }),
+  [`button.${stem}_reconnect`]: entry({ translation_key: "reconnect" }),
+  [`binary_sensor.${stem}_connected`]: entry({ translation_key: "connected" }),
   "image.living_room_drift_table_drift_away": entry(),
   [`image.${stem}_lotus_mandala`]: entry({ translation_key: "gallery_tile" }),
   "light.other_room_lamp": { device_id: "other", platform: "hue", translation_key: "lamp" },
@@ -60,6 +65,11 @@ assert.equal(resolved.found.now, `sensor.${stem}_now_playing`);
 assert.equal(resolved.found.stopAfter, "switch.living_room_drift_table_stop_after_this_design");
 assert.equal(resolved.found.cleanBefore, `switch.${stem}_clean_before_pattern`);
 assert.equal(resolved.found.preview, `image.${stem}_now_playing_preview`);
+assert.equal(resolved.found.photoPreview, `image.${stem}_photo_preview`);
+assert.equal(resolved.found.drawWeather, `button.${stem}_draw_weather`);
+assert.equal(resolved.found.autoWeather, `switch.${stem}_auto_weather`);
+assert.equal(resolved.found.reconnect, `button.${stem}_reconnect`);
+assert.equal(resolved.found.connected, `binary_sensor.${stem}_connected`);
 assert.deepEqual(resolved.tiles.sort(), [
   `image.${stem}_lotus_mandala`,
   "image.living_room_drift_table_drift_away",
@@ -119,3 +129,47 @@ assert.match(ambiguous.notice, /more than one Drift table/);
 
 const empty = resolveDriftEntities({}, {});
 assert.match(empty.notice, /Add your Drift table/);
+
+const kitchen = "kitchen_drift_table";
+const statesOnly = resolveDriftEntities(
+  {},
+  {},
+  {
+    [`media_player.${kitchen}_player`]: { state: "idle" },
+    [`switch.${kitchen}_power`]: { state: "on" },
+    [`light.${kitchen}_light`]: { state: "on" },
+    [`sensor.${kitchen}_now_playing`]: { state: "Idle" },
+    [`number.${kitchen}_speed`]: { state: "40" },
+  },
+);
+assert.equal(statesOnly.found.player, `media_player.${kitchen}_player`);
+assert.equal(statesOnly.found.power, `switch.${kitchen}_power`);
+assert.equal(statesOnly.found.light, `light.${kitchen}_light`);
+assert.equal(statesOnly.notice, null);
+
+const twoStates = resolveDriftEntities(
+  {},
+  {},
+  {
+    "media_player.living_room_drift_table_player": { state: "idle" },
+    "switch.living_room_drift_table_power": { state: "on" },
+    "media_player.kitchen_drift_table_player": { state: "idle" },
+    "switch.kitchen_drift_table_power": { state: "on" },
+  },
+);
+assert.equal(twoStates.found.player, undefined);
+assert.match(twoStates.notice, /more than one Drift table/);
+
+const hinted = resolveDriftEntities(
+  {},
+  { entity: `sensor.${kitchen}_now_playing` },
+  {
+    [`media_player.${kitchen}_player`]: { state: "idle" },
+    [`switch.${kitchen}_power`]: { state: "on" },
+    [`sensor.${kitchen}_now_playing`]: { state: "Idle" },
+    "media_player.other_room_player": { state: "idle" },
+    "switch.other_room_power": { state: "off" },
+  },
+);
+assert.equal(hinted.found.player, `media_player.${kitchen}_player`);
+assert.equal(hinted.found.power, `switch.${kitchen}_power`);
